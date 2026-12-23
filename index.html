@@ -1,110 +1,157 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Youssef Samir</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #050505;
-            color: white;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 25px;
-        }
-
-        .container {
-            max-width: 500px;
-            padding: 40px 25px;
-            border: 1px solid #c9a646;
-            border-radius: 20px;
-            box-shadow: 0 0 30px #c9a64633;
-        }
-
-        h1 {
-            font-size: 42px;
-            color: #d4af37;
-            margin-bottom: 20px;
-            letter-spacing: 3px;
-        }
-
-        .subtitle {
-            font-size: 23px;
-            margin-bottom: 25px;
-            color: #e5c76b;
-        }
-
-        p {
-            font-size: 18px;
-            line-height: 2;
-            color: #dddddd;
-            margin-bottom: 15px;
-        }
-
-        .dream {
-            color: #d4af37;
-            font-weight: bold;
-        }
-
-        .love {
-            margin-top: 30px;
-            font-size: 24px;
-            color: #d4af37;
-        }
-
-        footer {
-            margin-top: 30px;
-            color: #777;
-            font-size: 13px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="The personal space of Youssef Samir — a football lover with big ambitions and a mindset built around growth.">
+  <title>Youssef Samir | Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b12;--panel:#101622;--text:#f4f6fb;--muted:#9aa5b5;--gold:#d9b76b;--line:rgba(255,255,255,.1);--max:1120px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% 10%,rgba(38,75,112,.22),transparent 35%),radial-gradient(ellipse at 10% 70%,rgba(180,137,59,.09),transparent 32%)}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    header{position:fixed;z-index:20;top:0;left:0;right:0;background:rgba(8,11,18,.76);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.3s}
+    header.scrolled{border-color:var(--line);background:rgba(8,11,18,.94)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:800 18px Manrope,sans-serif;letter-spacing:.4px}.brand span{color:var(--gold)}
+    .navlinks{display:flex;gap:30px;align-items:center;color:#c4ccd8;font-size:14px}
+    .navlinks a{transition:color .2s}.navlinks a:hover{color:var(--gold)}
+    .nav-cta{border:1px solid rgba(217,183,107,.55);padding:9px 16px;border-radius:999px;color:var(--gold)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:20px}
+    .hero{min-height:760px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px;padding-top:100px;padding-bottom:80px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+    h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15}
+    h1{font-size:clamp(48px,7vw,86px);letter-spacing:-3.8px;margin:22px 0}
+    h1 span{display:block;color:var(--gold)}
+    .hero-copy{max-width:570px;color:#aeb8c7;font-size:17px;line-height:1.9}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border-radius:10px;font-weight:700;font-size:14px;transition:transform .25s,background .25s,border-color .25s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:var(--gold);color:#15130e}.btn-ghost{border:1px solid var(--line);color:#e5eaf2}
+    .hero-art{position:relative;min-height:440px;display:grid;place-items:center}
+    .halo{position:absolute;width:min(390px,85vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(217,183,107,.25);box-shadow:0 0 90px rgba(56,103,147,.13),inset 0 0 70px rgba(217,183,107,.05);animation:float 7s ease-in-out infinite}
+    .halo:before,.halo:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%;inset:25px}
+    .halo:after{inset:55px;border-color:rgba(217,183,107,.13)}
+    .ball{font-size:clamp(110px,17vw,190px);filter:drop-shadow(0 25px 35px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
+    .orbit-label{position:absolute;right:2%;bottom:12%;background:rgba(16,22,34,.85);border:1px solid var(--line);border-radius:14px;padding:13px 17px;backdrop-filter:blur(12px)}
+    .orbit-label strong{display:block;color:var(--gold);font:700 13px Manrope}.orbit-label small{color:var(--muted)}
+    .scroll-note{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#6f7a8a;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    section{padding:105px 0}
+    .section-head{max-width:650px;margin-bottom:45px}
+    .section-head h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.5px;margin:17px 0}
+    .section-head p{color:var(--muted);font-size:16px}
+    .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px}
+    .panel{background:linear-gradient(145deg,rgba(20,29,43,.92),rgba(12,17,27,.92));border:1px solid var(--line);border-radius:20px;padding:32px}
+    .quote-card{display:flex;flex-direction:column;justify-content:space-between;min-height:290px}
+    .quote-mark{font:800 70px Manrope;color:var(--gold);line-height:.8}
+    .quote-card p{font:600 24px/1.5 Manrope;max-width:390px}
+    .quote-card small{color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+    .about-text h3{font-size:23px;margin-bottom:15px}
+    .about-text p{color:var(--muted);margin-bottom:15px}
+    .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+    .tag{font-size:12px;color:#d8deea;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{min-height:235px;transition:transform .25s,border-color .25s}
+    .feature:hover{transform:translateY(-6px);border-color:rgba(217,183,107,.4)}
+    .feature-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(217,183,107,.12);color:var(--gold);font-size:22px;margin-bottom:25px}
+    .feature h3{font-size:19px;margin-bottom:11px}.feature p{color:var(--muted);font-size:14px}
+    .football{background:linear-gradient(120deg,rgba(18,29,44,.72),rgba(8,11,18,.15));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .football-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .football-visual{min-height:330px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(circle,rgba(40,85,119,.32),rgba(12,18,29,.3) 65%);border:1px solid var(--line)}
+    .football-visual .big-ball{font-size:150px;filter:drop-shadow(0 20px 30px #0008);animation:float 6s ease-in-out infinite}
+    .football-visual:before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(217,183,107,.25);border-radius:50%}
+    .football-copy h2{font-size:clamp(32px,4vw,46px);margin:17px 0}
+    .football-copy p{color:var(--muted);margin-bottom:18px}
+    .principles{display:grid;gap:12px;margin-top:25px}
+    .principle{display:flex;align-items:center;gap:12px;color:#dbe1eb;font-size:14px}
+    .check{color:var(--gold);font-size:18px}
+    .closing{text-align:center;padding:110px 0}
+    .closing h2{font-size:clamp(34px,5vw,58px);letter-spacing:-2px;margin:18px auto;max-width:760px}
+    .closing p{color:var(--muted);max-width:550px;margin:0 auto}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:#7f8998;font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:15px;min-height:auto;padding-top:145px;padding-bottom:100px}.hero-art{min-height:320px}.about-grid,.football-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.scroll-note{display:none}.football-grid{gap:30px}}
+    @media(max-width:560px){.wrap{width:min(100% - 34px,var(--max))}nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:17px;right:17px;padding:18px;background:#101622;border:1px solid var(--line);border-radius:14px;flex-direction:column;align-items:stretch;gap:17px}.navlinks.open{display:flex}.nav-cta{text-align:center}.hero{padding-top:125px}h1{letter-spacing:-2.5px}.hero-copy{font-size:15px}.hero-art{min-height:285px}.halo{width:260px}.orbit-label{right:0;bottom:4%}section{padding:78px 0}.cards{grid-template-columns:1fr}.panel{padding:25px}.quote-card{min-height:250px}.football-visual{min-height:260px}.football-visual .big-ball{font-size:120px}.closing{padding:80px 0}.footer-inner{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
-
 <body>
+  <header id="header">
+    <nav class="wrap">
+      <a class="brand" href="#home">YS<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#interests">What drives me</a><a href="#football">Football</a><a class="nav-cta" href="#contact">My mindset ↗</a>
+      </div>
+    </nav>
+  </header>
 
-    <div class="container">
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="reveal">
+        <div class="eyebrow">A little about me</div>
+        <h1>Youssef <span>Samir.</span></h1>
+        <p class="hero-copy">Big dreams. A focused mind. A love for the game. I believe that every journey starts with a decision to keep learning, keep improving, and never stop aiming higher.</p>
+        <div class="actions"><a class="btn btn-primary" href="#about">Discover my story <span>↘</span></a><a class="btn btn-ghost" href="#football">My love for football</a></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Football-inspired illustration">
+        <div class="halo"></div><div class="ball" aria-hidden="true">⚽</div>
+        <div class="orbit-label"><strong>THINK BIG. STAY HUMBLE.</strong><small>One step at a time.</small></div>
+      </div>
+      <div class="scroll-note">Scroll to explore ↓</div>
+    </section>
 
-        <h1>Youssef Samir</h1>
+    <section class="wrap" id="about">
+      <div class="section-head reveal"><div class="eyebrow">01 / About me</div><h2>More than a name.<br>A work in progress.</h2><p>A personal space built around the things that matter: character, ambition, and the courage to chase meaningful goals.</p></div>
+      <div class="about-grid">
+        <div class="panel quote-card reveal"><div class="quote-mark">“</div><p>Dream with purpose. Work with patience. Let your actions speak.</p><small>A mindset to live by</small></div>
+        <div class="panel about-text reveal"><h3>Hello, I'm Youssef.</h3><p>I'm someone who believes that respect, consistency, and a good heart matter just as much as ambition. I enjoy challenging myself, learning new things, and finding ways to become better than I was yesterday.</p><p>This website is a small window into my interests and the goals that inspire me. The journey is still being written — and that's the exciting part.</p><div class="tags"><span class="tag">Ambitious</span><span class="tag">Respectful</span><span class="tag">Football lover</span><span class="tag">Always learning</span></div></div>
+      </div>
+    </section>
 
-        <div class="subtitle">
-            Future Ballon d'Or Winner 🏆
-        </div>
+    <section class="wrap" id="interests">
+      <div class="section-head reveal"><div class="eyebrow">02 / What drives me</div><h2>The values behind the ambition.</h2><p>Progress isn't one big moment. It's a collection of small choices made every day.</p></div>
+      <div class="cards">
+        <article class="panel feature reveal"><div class="feature-icon">✦</div><h3>Big ambitions</h3><p>Setting meaningful goals and giving myself the chance to work towards them with confidence and patience.</p></article>
+        <article class="panel feature reveal"><div class="feature-icon">↗</div><h3>Personal growth</h3><p>Staying curious, learning from experience, and treating every challenge as a chance to improve.</p></article>
+        <article class="panel feature reveal"><div class="feature-icon">♡</div><h3>Character first</h3><p>Respecting people, staying grounded, and remembering that how you treat others always matters.</p></article>
+      </div>
+    </section>
 
-        <p class="dream">
-            الفائز بالكرة الذهبية إن شاء الله
-        </p>
+    <section class="football" id="football">
+      <div class="wrap football-grid">
+        <div class="football-visual reveal"><div class="big-ball" aria-hidden="true">⚽</div></div>
+        <div class="football-copy reveal"><div class="eyebrow">03 / Football</div><h2>A passion that never leaves.</h2><p>Football is more than a sport to me. It's a source of motivation, discipline, teamwork, and unforgettable dreams. It reminds me to stay focused, trust the process, and keep going even when the road gets difficult.</p><div class="principles"><div class="principle"><span class="check">✦</span> Teamwork over ego</div><div class="principle"><span class="check">✦</span> Discipline every day</div><div class="principle"><span class="check">✦</span> Believe, work, improve</div></div></div>
+      </div>
+    </section>
 
-        <p>
-            A respectful person with a kind heart,
-            big dreams and strong ambitions.
-        </p>
+    <section class="closing wrap" id="contact">
+      <div class="reveal"><div class="eyebrow">The journey continues</div><h2>The best chapters are still ahead.</h2><p>I'm focused on growing, learning, and making the most of every opportunity. This is only the beginning.</p><div class="actions" style="justify-content:center"><a class="btn btn-primary" href="#home">Back to the top ↑</a></div></div>
+    </section>
+  </main>
 
-        <p>
-            شخص محترم، طموح، بيحترم الجميع،
-            وعنده أحلام كبيرة وبيسعى يحققها.
-        </p>
-
-        <div class="love">
-            وهو يحبك ❤️
-        </div>
-
-        <footer>
-            Designed for Youssef Samir
-        </footer>
-
-    </div>
-
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Youssef Samir. All rights reserved.</span><span>Made with ambition · Designed to grow</span></div></footer>
+  <script>
+    const header=document.getElementById('header');
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>20),{passive:true});
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
