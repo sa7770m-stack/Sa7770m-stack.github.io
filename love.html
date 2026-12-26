@@ -46,7 +46,7 @@ button{border:0;border-radius:14px;padding:14px 24px;background:linear-gradient(
 @keyframes heartGlow{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.1)}}
 @keyframes slowSpin{to{transform:rotate(360deg)}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.message{display:none;text-align:left;margin:20px auto 0;padding:clamp(24px,5vw,42px);max-width:740px;border:1px solid #ff9eaf40;border-radius:28px;background:linear-gradient(145deg,#ffffff13,#ffffff06);box-shadow:0 25px 90px #0008,0 0 45px #e70b3a18;backdrop-filter:blur(14px);animation:fadeIn 1s ease both}
+.message{display:none;text-align:left;margin:20px auto 0;padding:clamp(24px,5vw,42px);max-width:740px;border:1px solid #ff9eaf40;border-radius:28px;background:linear-gradient(145deg,#ffffff13,#ffffff06);box-shadow:0 25px 90px #0008,0 0 45px #e70b3a18;backdrop-filter:blur(14px);animation:riseFromRose 1.2s cubic-bezier(.2,.8,.2,1) both}\n@keyframes riseFromRose{from{opacity:0;transform:translateY(-70px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .message h2{text-align:center;font:600 32px "Playfair Display",serif;color:#ffe0e6;margin:0 0 24px;text-shadow:0 0 20px #ff315d55}
 .message p{font-size:15px;line-height:2;color:#f9e5e9;margin:0}
 .loves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:28px;text-align:center}
