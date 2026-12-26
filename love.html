@@ -5,41 +5,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#5c2345,transparent 48%),linear-gradient(145deg,#160d1c,#2b1023 55%,#130d1b);color:#fff1f6;font-family:"DM Sans",sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#ffd5e6 1px,transparent 1px);background-size:38px 38px}
-main{width:min(760px,calc(100% - 34px));margin:auto;padding:48px 0 65px;text-align:center;position:relative}.kicker{letter-spacing:4px;text-transform:uppercase;color:#f3aac7;font-size:11px;font-weight:700}
-h1{font:600 clamp(35px,7vw,58px)/1.1 "Playfair Display",serif;margin:14px 0 8px;color:#ffe0eb}.subtitle{color:#dcb9c9;font-size:14px}
-.back{display:inline-block;color:#f4c6d8;text-decoration:none;font-size:13px;margin-top:26px;border:1px solid #ffffff25;border-radius:999px;padding:9px 15px}
-.lock{margin:42px auto 0;max-width:410px;padding:27px;border:1px solid #ffffff20;border-radius:22px;background:#ffffff0c;backdrop-filter:blur(12px);box-shadow:0 22px 70px #0005}
-.lock h2{font:600 25px "Playfair Display",serif;margin:0 0 8px}.lock p{font-size:13px;color:#d7b6c5}
-input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #d58ba9;background:#190f1b;color:white;font-size:17px;text-align:center;letter-spacing:5px;outline:none;margin:12px 0}
-button{border:0;border-radius:12px;padding:13px 22px;background:linear-gradient(100deg,#f1a9c5,#d66f9b);color:#351427;font-weight:800;font-size:14px;cursor:pointer}#error{min-height:20px;color:#ffb4c7;font-size:12px}
-#surprise{display:none;margin-top:28px;animation:fadeIn .8s ease both}.rose-stage{height:440px;display:grid;place-items:center;position:relative;margin:0 auto 12px;max-width:500px}
-.rose{position:relative;width:330px;height:400px}.stem{position:absolute;width:10px;height:0;left:160px;top:175px;border-radius:10px;background:linear-gradient(90deg,#24583d,#68a66d);transform:rotate(7deg);transform-origin:top;animation:stemGrow 2.2s ease forwards}
-.leaf{position:absolute;width:76px;height:34px;background:linear-gradient(135deg,#6eaa72,#24533d);border-radius:100% 0 100% 0;opacity:0;top:255px;left:165px;transform:rotate(-25deg) scale(0);animation:leafOpen 1.2s 2s ease forwards}
-.leaf.two{top:300px;left:75px;transform:rotate(195deg) scale(0);animation-delay:2.5s}
-.flower{position:absolute;top:30px;left:63px;width:205px;height:205px;transform:scale(.12);animation:flowerBloom 7s cubic-bezier(.2,.7,.2,1) forwards;filter:drop-shadow(0 12px 20px #e85b9a55)}
-.petal{position:absolute;left:75px;top:8px;width:58px;height:112px;border-radius:58% 58% 45% 45%;transform-origin:50% 94px;background:linear-gradient(145deg,#ff9a9a 0%,#ed263c 42%,#a60020 78%,#650014);border:1px solid #ffb3b355;box-shadow:inset -7px -9px 12px #5b001f55}
-.petal:nth-child(1){--angle:0deg;--wait:0s}.petal:nth-child(2){--angle:45deg;--wait:.5s}.petal:nth-child(3){--angle:90deg;--wait:1s}.petal:nth-child(4){--angle:135deg;--wait:1.5s}.petal:nth-child(5){--angle:180deg;--wait:2s}.petal:nth-child(6){--angle:225deg;--wait:2.5s}.petal:nth-child(7){--angle:270deg;--wait:3s}.petal:nth-child(8){--angle:315deg;--wait:3.5s}.petal{transform:rotate(var(--angle)) translateY(0) scale(.18);animation:petalOpen 3.5s var(--wait) cubic-bezier(.2,.7,.2,1) forwards}
-.center{position:absolute;width:55px;height:55px;left:75px;top:75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3a0,#9d001d 70%,#4b0010);box-shadow:0 0 22px #ff244b99;transform:scale(0);animation:centerIn .8s 5.8s ease forwards}
-@keyframes petalOpen{to{transform:rotate(var(--angle)) translateY(-13px) scale(1)}}@keyframes stemGrow{to{height:215px}}@keyframes leafOpen{to{opacity:1;transform:rotate(-25deg) scale(1)}}@keyframes flowerBloom{0%{transform:scale(.08) rotate(-35deg)}45%{transform:scale(.7) rotate(6deg)}100%{transform:scale(1.12) rotate(0)}}@keyframes centerIn{to{transform:scale(1)}}@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.message{display:none;text-align:left;margin:25px auto 0;padding:clamp(22px,5vw,38px);max-width:690px;border:1px solid #f0b3cc45;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff07);box-shadow:0 22px 65px #0004;animation:fadeIn 1s ease both}
-.message h2{text-align:center;font:600 30px "Playfair Display",serif;color:#ffd7e6;margin:0 0 23px}.message p{font-size:15px;line-height:1.95;color:#f5dce6;margin:0}
-.loves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px;text-align:center}.love-word{padding:12px 8px;border-radius:12px;background:#ffffff0c;border:1px solid #ffffff17;color:#ffd8e6;font-weight:700}.love-word.ar{font-size:22px}
-.signature{text-align:center!important;margin-top:25px!important;color:#f5a9c7!important;font:600 25px "Playfair Display",serif!important}
-@media(max-width:480px){main{padding-top:35px}.rose-stage{height:380px}.rose{transform:scale(.88)}.message p{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff0f3;font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 50% 38%,#64101f 0%,#300b19 34%,transparent 68%),radial-gradient(ellipse at 15% 10%,#54152d,transparent 45%),linear-gradient(145deg,#09070d,#210914 52%,#08070d)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#ffdbe2 1px,transparent 1px),radial-gradient(#ff8caa 1px,transparent 1px);background-size:46px 46px,83px 83px;background-position:0 0,20px 30px}
+body:after{content:"";position:fixed;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg at 50% 45%,transparent 0 8deg,#ff244b12 9deg,transparent 17deg,#ff244b10 24deg,transparent 34deg);animation:slowSpin 55s linear infinite;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 68%)}
+main{width:min(850px,calc(100% - 30px));margin:auto;padding:46px 0 75px;text-align:center;position:relative;z-index:1}
+.kicker{letter-spacing:5px;text-transform:uppercase;color:#ff9eaf;font-size:11px;font-weight:800;text-shadow:0 0 18px #ff254c88}
+h1{font:700 clamp(38px,8vw,68px)/1.04 "Playfair Display",serif;margin:16px 0 12px;color:#fff0f3;text-shadow:0 0 24px #ff315d66,0 0 65px #ff163b44}
+.subtitle{color:#e7b5c0;font-size:14px;letter-spacing:.5px}
+.back{display:inline-block;color:#ffd1d9;text-decoration:none;font-size:13px;margin-top:25px;border:1px solid #ff9eaf44;border-radius:999px;padding:10px 17px;background:#ffffff08;transition:.25s}
+.back:hover{background:#ff315d22;box-shadow:0 0 24px #ff315d33}
+.lock{margin:42px auto 0;max-width:430px;padding:30px;border:1px solid #ff9eaf35;border-radius:26px;background:linear-gradient(145deg,#ffffff12,#ffffff05);backdrop-filter:blur(15px);box-shadow:0 25px 90px #0008,0 0 40px #a20e3522}
+.lock h2{font:600 27px "Playfair Display",serif;margin:0 0 8px;color:#ffe1e7}
+.lock p{font-size:13px;color:#e2bdc6}
+input{width:100%;padding:15px 16px;border-radius:14px;border:1px solid #ff718c77;background:#160a11;color:white;font-size:18px;text-align:center;letter-spacing:6px;outline:none;margin:12px 0}
+input:focus{box-shadow:0 0 0 3px #ff426044,0 0 25px #ff426044}
+button{border:0;border-radius:14px;padding:14px 24px;background:linear-gradient(100deg,#ffb1bd,#ff365e 60%,#c90838);color:#310713;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 8px 30px #f20b4533}
+#error{min-height:20px;color:#ffb4c7;font-size:12px}
+#surprise{display:none;margin-top:24px;animation:fadeIn 1s ease both}
+.rose-stage{height:610px;display:grid;place-items:center;position:relative;margin:8px auto 8px;max-width:650px;isolation:isolate}
+.rose-stage:before{content:"";position:absolute;width:min(92vw,570px);height:min(92vw,570px);border-radius:50%;background:radial-gradient(circle,#ff173b32 0%,#ff173b1c 28%,#ff173b0b 48%,transparent 70%);filter:blur(14px);animation:haloPulse 3s ease-in-out infinite alternate;z-index:-1}
+.rose-stage:after{content:"";position:absolute;width:min(95vw,620px);height:min(95vw,620px);border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 8deg,#ff315d25 8.5deg 9deg,transparent 9.5deg 16deg);mask-image:radial-gradient(circle,transparent 0 22%,#000 43%,transparent 72%);animation:slowSpin 70s linear infinite;z-index:-1}
+.rose{position:relative;width:460px;height:550px;filter:drop-shadow(0 0 22px #ff163b55)}
+.stem{position:absolute;width:13px;height:0;left:224px;top:285px;border-radius:20px;background:linear-gradient(90deg,#17442e,#83c47b,#285b39);transform:rotate(5deg);transform-origin:top;animation:stemGrow 2.6s 1s ease forwards;box-shadow:0 0 15px #55bd6b55}
+.leaf{position:absolute;width:110px;height:49px;background:linear-gradient(135deg,#a0d77c,#34784a 55%,#16442d);border-radius:100% 0 100% 0;opacity:0;top:385px;left:229px;transform:rotate(-25deg) scale(0);box-shadow:inset -5px -5px 12px #092c1a66;animation:leafOpen 1.3s 2.2s ease forwards}
+.leaf.two{top:430px;left:105px;transform:rotate(195deg) scale(0);animation-name:leafOpen;animation-delay:2.7s}
+.flower{position:absolute;top:18px;left:65px;width:330px;height:330px;transform:scale(.06) rotate(-28deg);animation:flowerBloom 7s cubic-bezier(.18,.72,.18,1) forwards;filter:drop-shadow(0 0 15px #ff244c) drop-shadow(0 0 38px #ed143e99)}
+.flower:before{content:"";position:absolute;inset:-85px;border-radius:50%;background:radial-gradient(circle,#ff1c462b 0%,#ff244c17 35%,transparent 69%);filter:blur(12px);animation:heartGlow 2s ease-in-out infinite alternate}
+.flower:after{content:"";position:absolute;inset:-105px;border-radius:50%;background:repeating-conic-gradient(from 3deg,transparent 0deg 9deg,#ff3c5b45 9.5deg 10.5deg,transparent 11deg 18deg);mask-image:radial-gradient(circle,transparent 0 30%,#000 54%,transparent 75%);animation:slowSpin 24s linear infinite}
+.petal{position:absolute;left:121px;top:7px;width:88px;height:165px;border-radius:58% 58% 48% 48%;transform-origin:50% 137px;background:linear-gradient(145deg,#ffb0b8 0%,#ff526d 25%,#ed153e 55%,#a9002a 82%,#5b0018);border:1px solid #ffc4ca88;box-shadow:inset -10px -12px 20px #52001688,inset 7px 6px 14px #ffd2d255,0 0 16px #ff214d66;transform:rotate(var(--angle)) translateY(0) scale(.08);animation:petalOpen 4.2s var(--wait) cubic-bezier(.18,.72,.18,1) forwards}
+.petal:nth-child(1){--angle:0deg;--wait:.1s}.petal:nth-child(2){--angle:22.5deg;--wait:.25s}.petal:nth-child(3){--angle:45deg;--wait:.4s}.petal:nth-child(4){--angle:67.5deg;--wait:.55s}.petal:nth-child(5){--angle:90deg;--wait:.7s}.petal:nth-child(6){--angle:112.5deg;--wait:.85s}.petal:nth-child(7){--angle:135deg;--wait:1s}.petal:nth-child(8){--angle:157.5deg;--wait:1.15s}.petal:nth-child(9){--angle:180deg;--wait:1.3s}.petal:nth-child(10){--angle:202.5deg;--wait:1.45s}.petal:nth-child(11){--angle:225deg;--wait:1.6s}.petal:nth-child(12){--angle:247.5deg;--wait:1.75s}.petal:nth-child(13){--angle:270deg;--wait:1.9s}.petal:nth-child(14){--angle:292.5deg;--wait:2.05s}.petal:nth-child(15){--angle:315deg;--wait:2.2s}.petal:nth-child(16){--angle:337.5deg;--wait:2.35s}
+.center{position:absolute;width:82px;height:82px;left:124px;top:124px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc4a2,#f33d47 36%,#a00027 75%,#480014);box-shadow:0 0 25px #ff315d,0 0 65px #ff163b99;transform:scale(0);animation:centerIn .9s 5.8s ease forwards;z-index:2}
+@keyframes petalOpen{to{transform:rotate(var(--angle)) translateY(-25px) scale(1)}}
+@keyframes stemGrow{to{height:255px}}
+@keyframes leafOpen{to{opacity:1;transform:rotate(-25deg) scale(1)}}
+@keyframes flowerBloom{0%{transform:scale(.06) rotate(-28deg)}45%{transform:scale(.78) rotate(7deg)}100%{transform:scale(1.08) rotate(0)}}
+@keyframes centerIn{to{transform:scale(1)}}
+@keyframes haloPulse{from{transform:scale(.88);opacity:.6}to{transform:scale(1.12);opacity:1}}
+@keyframes heartGlow{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.1)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.message{display:none;text-align:left;margin:20px auto 0;padding:clamp(24px,5vw,42px);max-width:740px;border:1px solid #ff9eaf40;border-radius:28px;background:linear-gradient(145deg,#ffffff13,#ffffff06);box-shadow:0 25px 90px #0008,0 0 45px #e70b3a18;backdrop-filter:blur(14px);animation:fadeIn 1s ease both}
+.message h2{text-align:center;font:600 32px "Playfair Display",serif;color:#ffe0e6;margin:0 0 24px;text-shadow:0 0 20px #ff315d55}
+.message p{font-size:15px;line-height:2;color:#f9e5e9;margin:0}
+.loves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:28px;text-align:center}
+.love-word{padding:14px 8px;border-radius:14px;background:linear-gradient(135deg,#ff315d1c,#ffffff08);border:1px solid #ff9eaf35;color:#ffe1e6;font-weight:800;box-shadow:inset 0 0 18px #ff315d0b}
+.love-word.ar{font-size:22px}
+.signature{text-align:center!important;margin-top:28px!important;color:#ff9eb1!important;font:600 27px "Playfair Display",serif!important;text-shadow:0 0 18px #ff315d55}
+@media(max-width:560px){main{padding-top:34px}.rose-stage{height:510px}.rose{transform:scale(.82)}.message p{font-size:14px}.flower{animation-name:flowerBloom}}
+@media(max-width:390px){.rose{transform:scale(.68)}.rose-stage{height:440px}}
+@media(prefers-reduced-motion:reduce){body:after,.rose-stage:after{animation:none}.flower{animation-duration:7s}.petal,.stem,.leaf,.center{animation-duration:7s}}
 </style></head><body><main>
-<div class="kicker">A little place made with love</div><h1>For My Girlfriend</h1><div class="subtitle">A special chapter, just for you. ♡</div>
+<div class="kicker">Made with all my heart</div><h1>For My Dearest Revan</h1><div class="subtitle">A thousand feelings, wrapped in one red rose. ♡</div>
 <a class="back" href="index.html">← Back to Youssef's world</a>
 <section class="lock" id="lock"><h2>A Secret Place ❤️</h2><p>Enter the password to discover your surprise.</p>
 <form id="unlockForm"><input id="password" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••••" aria-label="Password"><button type="submit">Unlock the surprise ♡</button></form><div id="error" aria-live="polite"></div></section>
-<section id="surprise"><div class="rose-stage" aria-label="A rose slowly blooming"><div class="rose"><div class="stem"></div><div class="leaf"></div><div class="leaf two"></div><div class="flower"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div></div></div><div class="subtitle" id="bloomCaption">A red rose, blooming just for you…</div></section>
+<section id="surprise"><div class="rose-stage" aria-label="A rose slowly blooming"><div class="rose"><div class="stem"></div><div class="leaf"></div><div class="leaf two"></div><div class="flower"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div></div></div><div class="subtitle" id="bloomCaption">A red rose, blooming just for you…</div></section>
 <article class="message" id="message"><h2>My Dear Revanteee ❤️</h2>
 <p>My dear Revan—or Revanteee, as I always call you—<br><br>
 It’s me, Youssef. There is so much I want to tell you, and sometimes words just aren’t enough. You are incredibly precious to me, more than I can properly explain. You have a special place in my heart, and I hope you always know how much you mean to me.<br><br>
 I love the little things that make you who you are, and I wish you happiness, success, peace, and every beautiful thing life can bring. Even when I struggle to find the right words, my care for you is real. I want to keep growing into a better person, to make you proud, and to be someone who brings kindness and comfort into your life.<br><br>
-You are truly dear to me. I hope that, if life allows and we both want the same future, one day I can build a beautiful life with you and marry you. I would love to make that dream come true through patience, respect, honesty, and care—not just words.<br><br>
+You are truly dear to me. I hope that, if life allows and we both want the same future, one day I can build a beautiful life with you and marry you. I would love to make that dream come true through patience, respect, honesty, and care—not just words. I want our future to be full of laughter, little adventures, honest conversations, and countless reasons to smile. I want to celebrate your victories, support your dreams, and remind you how special you are in the simplest ways.<br><br>
 I miss you dearly, and I’m still working hard, playing and training, and trying to become a better version of myself. Whatever the future brings, I will always wish the very best for you. You are my special person, and I love you so, so much.</p>
 <div class="loves">
 <div class="love-word ar" lang="ar" dir="rtl">بحبك ❤️</div>
