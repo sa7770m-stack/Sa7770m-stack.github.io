@@ -24,20 +24,20 @@ input:focus{box-shadow:0 0 0 3px #ff426044,0 0 25px #ff426044}
 button{border:0;border-radius:14px;padding:14px 24px;background:linear-gradient(100deg,#ffb1bd,#ff365e 60%,#c90838);color:#310713;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 8px 30px #f20b4533}
 #error{min-height:20px;color:#ffb4c7;font-size:12px}
 #surprise{display:none;margin-top:24px;animation:fadeIn 1s ease both}
-.rose-stage{height:610px;display:grid;place-items:center;position:relative;margin:8px auto 8px;max-width:650px;isolation:isolate}
+.rose-stage{height:690px;display:grid;place-items:center;position:relative;margin:8px auto 8px;max-width:650px;isolation:isolate}
 .rose-stage:before{content:"";position:absolute;width:min(92vw,570px);height:min(92vw,570px);border-radius:50%;background:radial-gradient(circle,#ff173b32 0%,#ff173b1c 28%,#ff173b0b 48%,transparent 70%);filter:blur(14px);animation:haloPulse 3s ease-in-out infinite alternate;z-index:-1}
 .rose-stage:after{content:"";position:absolute;width:min(95vw,620px);height:min(95vw,620px);border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 8deg,#ff315d25 8.5deg 9deg,transparent 9.5deg 16deg);mask-image:radial-gradient(circle,transparent 0 22%,#000 43%,transparent 72%);animation:slowSpin 70s linear infinite;z-index:-1}
-.rose{position:relative;width:460px;height:550px;filter:drop-shadow(0 0 22px #ff163b55)}
-.stem{position:absolute;width:13px;height:0;left:224px;top:285px;border-radius:20px;background:linear-gradient(90deg,#17442e,#83c47b,#285b39);transform:rotate(5deg);transform-origin:top;animation:stemGrow 2.6s 1s ease forwards;box-shadow:0 0 15px #55bd6b55}
-.leaf{position:absolute;width:110px;height:49px;background:linear-gradient(135deg,#a0d77c,#34784a 55%,#16442d);border-radius:100% 0 100% 0;opacity:0;top:385px;left:229px;transform:rotate(-25deg) scale(0);box-shadow:inset -5px -5px 12px #092c1a66;animation:leafOpen 1.3s 2.2s ease forwards}
-.leaf.two{top:430px;left:105px;transform:rotate(195deg) scale(0);animation-name:leafOpen;animation-delay:2.7s}
-.flower{position:absolute;top:18px;left:65px;width:330px;height:330px;transform:scale(.06) rotate(-28deg);animation:flowerBloom 7s cubic-bezier(.18,.72,.18,1) forwards;filter:drop-shadow(0 0 15px #ff244c) drop-shadow(0 0 38px #ed143e99)}
+.rose{position:relative;width:460px;height:650px;filter:drop-shadow(0 0 22px #ff163b55)}
+.stem{position:absolute;width:15px;height:0;left:222px;top:365px;border-radius:20px;background:linear-gradient(90deg,#17442e,#83c47b,#285b39);transform:rotate(5deg);transform-origin:top;animation:stemGrow 2.6s 1s ease forwards;box-shadow:0 0 15px #55bd6b55}
+.leaf{position:absolute;width:125px;height:55px;background:linear-gradient(135deg,#a0d77c,#34784a 55%,#16442d);border-radius:100% 0 100% 0;opacity:0;top:465px;left:229px;transform:rotate(-25deg) scale(0);box-shadow:inset -5px -5px 12px #092c1a66;animation:leafOpen 1.3s 2.2s ease forwards}
+.leaf.two{top:510px;left:105px;transform:rotate(195deg) scale(0);animation-name:leafOpen;animation-delay:2.7s}
+.flower{position:absolute;top:0;left:15px;width:430px;height:430px;transform:scale(.06) rotate(-28deg);animation:flowerBloom 7s cubic-bezier(.18,.72,.18,1) forwards;filter:drop-shadow(0 0 15px #ff244c) drop-shadow(0 0 38px #ed143e99)}
 .flower:before{content:"";position:absolute;inset:-85px;border-radius:50%;background:radial-gradient(circle,#ff1c462b 0%,#ff244c17 35%,transparent 69%);filter:blur(12px);animation:heartGlow 2s ease-in-out infinite alternate}
 .flower:after{content:"";position:absolute;inset:-105px;border-radius:50%;background:repeating-conic-gradient(from 3deg,transparent 0deg 9deg,#ff3c5b45 9.5deg 10.5deg,transparent 11deg 18deg);mask-image:radial-gradient(circle,transparent 0 30%,#000 54%,transparent 75%);animation:slowSpin 24s linear infinite}
-.petal{position:absolute;left:121px;top:7px;width:88px;height:165px;border-radius:58% 58% 48% 48%;transform-origin:50% 137px;background:linear-gradient(145deg,#ffb0b8 0%,#ff526d 25%,#ed153e 55%,#a9002a 82%,#5b0018);border:1px solid #ffc4ca88;box-shadow:inset -10px -12px 20px #52001688,inset 7px 6px 14px #ffd2d255,0 0 16px #ff214d66;transform:rotate(var(--angle)) translateY(0) scale(.08);animation:petalOpen 4.2s var(--wait) cubic-bezier(.18,.72,.18,1) forwards}
+.petal{position:absolute;left:150px;top:8px;width:130px;height:225px;border-radius:58% 58% 48% 48%;transform-origin:50% 100%;background:linear-gradient(145deg,#ffb0b8 0%,#ff526d 25%,#ed153e 55%,#a9002a 82%,#5b0018);border:1px solid #ffc4ca88;box-shadow:inset -10px -12px 20px #52001688,inset 7px 6px 14px #ffd2d255,0 0 16px #ff214d66;transform:rotate(var(--angle)) translateY(0) scale(.08);animation:petalOpen 4.2s var(--wait) cubic-bezier(.18,.72,.18,1) forwards}
 .petal:nth-child(1){--angle:0deg;--wait:.1s}.petal:nth-child(2){--angle:22.5deg;--wait:.25s}.petal:nth-child(3){--angle:45deg;--wait:.4s}.petal:nth-child(4){--angle:67.5deg;--wait:.55s}.petal:nth-child(5){--angle:90deg;--wait:.7s}.petal:nth-child(6){--angle:112.5deg;--wait:.85s}.petal:nth-child(7){--angle:135deg;--wait:1s}.petal:nth-child(8){--angle:157.5deg;--wait:1.15s}.petal:nth-child(9){--angle:180deg;--wait:1.3s}.petal:nth-child(10){--angle:202.5deg;--wait:1.45s}.petal:nth-child(11){--angle:225deg;--wait:1.6s}.petal:nth-child(12){--angle:247.5deg;--wait:1.75s}.petal:nth-child(13){--angle:270deg;--wait:1.9s}.petal:nth-child(14){--angle:292.5deg;--wait:2.05s}.petal:nth-child(15){--angle:315deg;--wait:2.2s}.petal:nth-child(16){--angle:337.5deg;--wait:2.35s}
-.center{position:absolute;width:82px;height:82px;left:124px;top:124px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc4a2,#f33d47 36%,#a00027 75%,#480014);box-shadow:0 0 25px #ff315d,0 0 65px #ff163b99;transform:scale(0);animation:centerIn .9s 5.8s ease forwards;z-index:2}
-@keyframes petalOpen{to{transform:rotate(var(--angle)) translateY(-25px) scale(1)}}
+.center{position:absolute;width:94px;height:94px;left:168px;top:166px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc4a2,#f33d47 36%,#a00027 75%,#480014);box-shadow:0 0 25px #ff315d,0 0 65px #ff163b99;transform:scale(0);animation:centerIn .9s 5.8s ease forwards;z-index:2}
+@keyframes petalOpen{to{transform:rotate(var(--angle)) translateY(-42px) scale(1)}}
 @keyframes stemGrow{to{height:255px}}
 @keyframes leafOpen{to{opacity:1;transform:rotate(-25deg) scale(1)}}
 @keyframes flowerBloom{0%{transform:scale(.06) rotate(-28deg)}45%{transform:scale(.78) rotate(7deg)}100%{transform:scale(1.08) rotate(0)}}
@@ -53,8 +53,8 @@ button{border:0;border-radius:14px;padding:14px 24px;background:linear-gradient(
 .love-word{padding:14px 8px;border-radius:14px;background:linear-gradient(135deg,#ff315d1c,#ffffff08);border:1px solid #ff9eaf35;color:#ffe1e6;font-weight:800;box-shadow:inset 0 0 18px #ff315d0b}
 .love-word.ar{font-size:22px}
 .signature{text-align:center!important;margin-top:28px!important;color:#ff9eb1!important;font:600 27px "Playfair Display",serif!important;text-shadow:0 0 18px #ff315d55}
-@media(max-width:560px){main{padding-top:34px}.rose-stage{height:510px}.rose{transform:scale(.82)}.message p{font-size:14px}.flower{animation-name:flowerBloom}}
-@media(max-width:390px){.rose{transform:scale(.68)}.rose-stage{height:440px}}
+@media(max-width:560px){main{padding-top:34px}.rose-stage{height:580px}.rose{transform:scale(.82)}.message p{font-size:14px}.flower{animation-name:flowerBloom}}
+@media(max-width:390px){.rose{transform:scale(.68)}.rose-stage{height:500px}}
 @media(prefers-reduced-motion:reduce){body:after,.rose-stage:after{animation:none}.flower{animation-duration:7s}.petal,.stem,.leaf,.center{animation-duration:7s}}
 </style></head><body><main>
 <div class="kicker">Made with all my heart</div><h1>For My Dearest Revan</h1><div class="subtitle">A thousand feelings, wrapped in one red rose. ♡</div>
